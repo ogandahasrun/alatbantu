@@ -358,6 +358,9 @@ $nama_bulan_indo = [
         padding: 20px;
         background: #f8fafc;
         min-height: calc(100vh - 80px);
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
     .card-custom {
         background: #ffffff;
@@ -366,6 +369,9 @@ $nama_bulan_indo = [
         border: 1px solid #e2e8f0;
         padding: 24px;
         margin-bottom: 24px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
     .filter-bar {
         display: flex;
@@ -443,6 +449,9 @@ $nama_bulan_indo = [
         border-radius: 8px;
         border: 1px solid #e2e8f0;
         max-height: 70vh;
+        width: 100%;
+        min-width: 0;
+        display: block;
     }
     .shift-ref-scroll {
         position: relative;
@@ -467,6 +476,7 @@ $nama_bulan_indo = [
         border-collapse: separate;
         border-spacing: 0;
         font-size: 12px;
+        min-width: 0;
     }
     .table-matrix th {
         background: #1e293b;
@@ -480,13 +490,25 @@ $nama_bulan_indo = [
         border-bottom: 2px solid #0f172a;
         white-space: nowrap;
     }
-    .table-matrix th.sticky-col, .table-matrix td.sticky-col {
+    .table-matrix th.sticky-col-1, .table-matrix td.sticky-col-1 {
         position: sticky;
         left: 0;
         z-index: 11;
         background: #ffffff;
     }
-    .table-matrix th.sticky-col {
+    .table-matrix th.sticky-col-1 {
+        background: #1e293b;
+        z-index: 12;
+    }
+    .table-matrix th.sticky-col-2, .table-matrix td.sticky-col-2 {
+        position: sticky;
+        left: 40px;
+        z-index: 11;
+        background: #ffffff;
+        box-shadow: 4px 0 8px -3px rgba(15, 23, 42, 0.15);
+        border-right: 1px solid #cbd5e1 !important;
+    }
+    .table-matrix th.sticky-col-2 {
         background: #1e293b;
         z-index: 12;
     }
@@ -500,7 +522,8 @@ $nama_bulan_indo = [
     .table-matrix tr:nth-child(even) td {
         background: #f8fafc;
     }
-    .table-matrix tr:nth-child(even) td.sticky-col {
+    .table-matrix tr:nth-child(even) td.sticky-col-1,
+    .table-matrix tr:nth-child(even) td.sticky-col-2 {
         background: #f8fafc;
     }
     .table-matrix td.weekend-cell {
@@ -776,8 +799,8 @@ $nama_bulan_indo = [
                 <table class="table-matrix" id="matrixTable">
                     <thead>
                         <tr>
-                            <th class="sticky-col" style="width: 40px; min-width: 40px;">No</th>
-                            <th class="sticky-col" style="min-width: 180px; text-align: left; padding-left: 8px;">Nama Pegawai</th>
+                            <th class="sticky-col-1" style="width: 40px; min-width: 40px;">No</th>
+                            <th class="sticky-col-2" style="min-width: 180px; text-align: left; padding-left: 8px;">Nama Pegawai</th>
                             <?php for ($d = 1; $d <= $jumlah_hari; $d++): 
                                 $time_stamp = mktime(0, 0, 0, $bulan, $d, $tahun);
                                 $day_of_week = date('N', $time_stamp); // 1 (Senin) s/d 7 (Minggu)
@@ -799,8 +822,8 @@ $nama_bulan_indo = [
                             $b_jadwal = $jadwal_pegawai_map[$b_id] ?? [];
                         ?>
                             <tr data-pegawai-id="<?= $b_id ?>">
-                                <td class="sticky-col" style="font-weight: 600; color: #64748b;"><?= $no++ ?></td>
-                                <td class="sticky-col" style="text-align: left; padding-left: 8px;">
+                                <td class="sticky-col-1" style="font-weight: 600; color: #64748b;"><?= $no++ ?></td>
+                                <td class="sticky-col-2" style="text-align: left; padding-left: 8px;">
                                     <div style="font-weight: 600; color: #1e293b;"><?= htmlspecialchars($b['nama']) ?></div>
                                     <div style="font-size: 10px; color: #64748b;">NIK: <?= htmlspecialchars($b['nik']) ?></div>
                                 </td>

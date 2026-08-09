@@ -220,3 +220,89 @@ CREATE TABLE `surat_keluar_disposisi_level`  (
 ) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+
+-- ----------------------------
+-- Table structure for reqruitment_akun
+-- ----------------------------
+CREATE TABLE `reqruitment_akun`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `email` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `no_hp` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `password` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `nama_lengkap` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `status_aktif` enum('AKTIF','NONAKTIF') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT 'AKTIF',
+  `created_at` datetime(0) NULL DEFAULT current_timestamp(0),
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `email_unique`(`email`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Table structure for reqruitment_berkas
+-- ----------------------------
+CREATE TABLE `reqruitment_berkas`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_recruitment` int(11) NOT NULL,
+  `jenis_berkas` varchar(50) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `nama_berkas` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `file_path` varchar(500) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `ukuran_kb` int(11) NULL DEFAULT 0,
+  `uploaded_at` datetime(0) NULL DEFAULT current_timestamp(0),
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `id_recruitment`(`id_recruitment`) USING BTREE,
+  CONSTRAINT `fk_reqruitment_berkas` FOREIGN KEY (`id_recruitment`) REFERENCES `reqruitment_pegawai` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Table structure for reqruitment_pegawai
+-- ----------------------------
+CREATE TABLE `reqruitment_pegawai`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_akun` int(11) NOT NULL,
+  `posisi_dilamar` varchar(100) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `stts_recruitment` enum('PENDAFTARAN','SELEKSI_BERKAS','WAWANCARA','LOLOS','DITOLAK') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT 'PENDAFTARAN',
+  `tgl_daftar` datetime(0) NULL DEFAULT current_timestamp(0),
+  `no_ktp` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `nama` varchar(50) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
+  `jk` enum('Pria','Wanita') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT 'Pria',
+  `agama` varchar(25) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `tinggi_badan` int(3) NULL DEFAULT NULL,
+  `berat_badan` int(3) NULL DEFAULT NULL,
+  `tmp_lahir` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `tgl_lahir` date NULL DEFAULT NULL,
+  `alamat` varchar(200) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `kota` varchar(50) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `pendidikan` varchar(80) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `npwp` varchar(25) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `bpd` varchar(50) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `rekening` varchar(25) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '',
+  `photo` varchar(500) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `nik` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
+  `jbtn` varchar(25) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `jnj_jabatan` varchar(5) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `kode_kelompok` varchar(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `kode_resiko` varchar(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `kode_emergency` varchar(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `departemen` char(4) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `bidang` varchar(15) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `stts_wp` char(5) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `stts_kerja` char(3) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `gapok` double NULL DEFAULT 0,
+  `mulai_kerja` date NULL DEFAULT NULL,
+  `ms_kerja` enum('<1','PT','FT>1') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '<1',
+  `indexins` char(4) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT '-',
+  `stts_aktif` enum('AKTIF','CUTI','KELUAR','TENAGA LUAR','NON AKTIF') CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT 'AKTIF',
+  `wajibmasuk` tinyint(2) NULL DEFAULT 0,
+  `pengurang` double NULL DEFAULT 0,
+  `indek` tinyint(4) NULL DEFAULT 0,
+  `mulai_kontrak` date NULL DEFAULT NULL,
+  `cuti_diambil` int(11) NULL DEFAULT 0,
+  `dankes` double NULL DEFAULT 0,
+  `catatan_hrd` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `id_akun`(`id_akun`) USING BTREE,
+  INDEX `stts_recruitment`(`stts_recruitment`) USING BTREE,
+  CONSTRAINT `fk_reqruitment_akun` FOREIGN KEY (`id_akun`) REFERENCES `reqruitment_akun` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+SET FOREIGN_KEY_CHECKS = 1;
