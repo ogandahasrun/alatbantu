@@ -160,26 +160,33 @@ if ($res_all) {
         </div>
     </form>
 
-    <!-- LEGEND DISPOSISI STATUS -->
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; font-size: 12px; color: #64748b; padding: 0 4px;">
-        <span style="font-weight: 600; color: #334155;">Status Disposisi Level (1, 2, 3):</span>
-        <div style="display: flex; align-items: center; gap: 6px;">
-            <span style="background: #fef3c7; border: 1.5px solid #f59e0b; color: #b45309; font-weight: 700; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">1</span>
-            <span>Belum Disposisi (Menunggu)</span>
+    <!-- LEGEND DISPOSISI STATUS & COPY BUTTON -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 12px; color: #64748b; padding: 0 4px;">
+            <span style="font-weight: 600; color: #334155;">Status Disposisi Level (1, 2, 3):</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="background: #fef3c7; border: 1.5px solid #f59e0b; color: #b45309; font-weight: 700; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">1</span>
+                <span>Belum Disposisi (Menunggu)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="background: #d1fae5; border: 1.5px solid #10b981; color: #047857; font-weight: 700; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">2</span>
+                <span>Sudah Disposisi</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="background: #fee2e2; border: 1.5px solid #ef4444; color: #b91c1c; font-weight: 700; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">3</span>
+                <span>Ditolak</span>
+            </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 6px;">
-            <span style="background: #d1fae5; border: 1.5px solid #10b981; color: #047857; font-weight: 700; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">2</span>
-            <span>Sudah Disposisi</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 6px;">
-            <span style="background: #fee2e2; border: 1.5px solid #ef4444; color: #b91c1c; font-weight: 700; border-radius: 6px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">3</span>
-            <span>Ditolak</span>
-        </div>
+
+        <button type="button" onclick="copyTableData()" class="btn btn-secondary" style="font-size: 13px; display: inline-flex; align-items: center; gap: 6px; height: 34px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Salin Semua Data Tabel
+        </button>
     </div>
 
     <!-- DATA TABLE -->
     <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px;">
-        <table class="table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <table id="tableSuratDaftar" class="table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
             <thead>
                 <tr style="background: #f1f5f9; color: #334155; text-align: left;">
                     <th style="padding: 12px 14px; width: 50px; text-align: center; border-bottom: 2px solid #cbd5e1;">No</th>
@@ -215,8 +222,18 @@ if ($res_all) {
                                 <?php endif; ?>
                             </td>
                             <td style="padding: 12px 14px;">
-                                <div style="font-weight: 700; color: #1e293b; margin-bottom: 2px;"><?= htmlspecialchars($surat['no_surat']) ?></div>
-                                <div style="font-size: 11px; color: #94a3b8; font-family: monospace;">ID: <?= htmlspecialchars($surat['no_urut']) ?></div>
+                                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
+                                    <div style="font-weight: 700; color: #1e293b;"><?= htmlspecialchars($surat['no_surat']) ?></div>
+                                    <button type="button" onclick="copyToClipboard('<?= htmlspecialchars($surat['no_surat'], ENT_QUOTES) ?>')" title="Salin Nomor Surat" style="background: none; border: none; cursor: pointer; padding: 2px; color: #64748b; display: flex; align-items: center; justify-content: center;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <div style="font-size: 11px; color: #94a3b8; font-family: monospace;">ID: <?= htmlspecialchars($surat['no_urut']) ?></div>
+                                    <button type="button" onclick="copyToClipboard('<?= htmlspecialchars($surat['no_urut'], ENT_QUOTES) ?>')" title="Salin ID Transaksi" style="background: none; border: none; cursor: pointer; padding: 2px; color: #94a3b8; display: flex; align-items: center; justify-content: center;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    </button>
+                                </div>
                             </td>
                             <td style="padding: 12px 14px; color: #475569; white-space: nowrap;">
                                 <?= date('d M Y', strtotime($surat['tgl_surat'])) ?>
@@ -300,8 +317,18 @@ if ($res_all) {
             <div style="display: flex; align-items: center; gap: 10px;">
                 <span id="uniModalBadge"></span>
                 <div>
-                    <h3 id="uniModalNoSurat" style="margin: 0; font-size: 17px; font-weight: 700; color: #1e293b;"></h3>
-                    <div id="uniModalNoUrut" style="font-size: 12px; color: #64748b;"></div>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <h3 id="uniModalNoSurat" style="margin: 0; font-size: 17px; font-weight: 700; color: #1e293b;"></h3>
+                        <button type="button" onclick="copyToClipboard(document.getElementById('uniModalNoSurat').innerText)" title="Salin Nomor Surat" style="background: none; border: none; cursor: pointer; padding: 2px; color: #64748b; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                        <div id="uniModalNoUrut" style="font-size: 12px; color: #64748b;"></div>
+                        <button type="button" onclick="copyToClipboard(document.getElementById('uniModalNoUrut').innerText.replace('ID Transaksi: ', ''))" title="Salin ID Transaksi" style="background: none; border: none; cursor: pointer; padding: 2px; color: #94a3b8; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
             <button type="button" onclick="closeUnifiedModal()" style="background: transparent; border: none; font-size: 24px; color: #64748b; cursor: pointer;">&times;</button>
@@ -448,5 +475,54 @@ function openUnifiedModal(surat) {
 
 function closeUnifiedModal() {
     document.getElementById('modalUnifiedDetail').style.display = 'none';
+}
+
+function copyToClipboard(text) {
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+        const toast = document.createElement('div');
+        toast.innerHTML = `<div style="display: flex; align-items: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 10 0 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Berhasil disalin!
+        </div>`;
+        toast.style.cssText = 'position: fixed; bottom: 24px; right: 24px; background: #10b981; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); z-index: 10000; font-size: 14px; font-weight: 600; transition: opacity 0.3s, transform 0.3s; transform: translateY(20px); opacity: 0;';
+        document.body.appendChild(toast);
+        
+        // Trigger animation
+        setTimeout(() => {
+            toast.style.transform = 'translateY(0)';
+            toast.style.opacity = '1';
+        }, 10);
+
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                if (document.body.contains(toast)) document.body.removeChild(toast);
+            }, 300);
+        }, 2500);
+    }).catch(err => {
+        console.error('Gagal menyalin text: ', err);
+    });
+function copyTableData() {
+    const table = document.getElementById('tableSuratDaftar');
+    if (!table) return;
+    
+    let text = '';
+    for (let i = 0; i < table.rows.length; i++) {
+        let row = table.rows[i];
+        let rowData = [];
+        for (let j = 0; j < row.cells.length; j++) {
+            // Abaikan kolom 'Aksi' yang merupakan kolom terakhir (index 6)
+            if (j === 6) continue;
+            
+            // Ambil teks dan bersihkan spasi yang berlebihan
+            let cellText = row.cells[j].innerText.replace(/\s+/g, ' ').trim();
+            rowData.push(cellText);
+        }
+        text += rowData.join('\t') + '\n';
+    }
+    
+    copyToClipboard(text);
 }
 </script>
