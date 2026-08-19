@@ -479,7 +479,8 @@ function closeUnifiedModal() {
 
 function copyToClipboard(text) {
     if (!text) return;
-    navigator.clipboard.writeText(text).then(() => {
+    
+    const showToast = () => {
         const toast = document.createElement('div');
         toast.innerHTML = `<div style="display: flex; align-items: center; gap: 8px;">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 10 0 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
@@ -501,9 +502,40 @@ function copyToClipboard(text) {
                 if (document.body.contains(toast)) document.body.removeChild(toast);
             }, 300);
         }, 2500);
-    }).catch(err => {
-        console.error('Gagal menyalin text: ', err);
-    });
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        // Use modern clipboard API
+        navigator.clipboard.writeText(text).then(showToast).catch(err => {
+            console.error('Gagal menyalin text: ', err);
+        });
+    } else {
+        // Fallback for non-secure contexts (e.g., HTTP)
+        let textArea = document.createElement("textarea");
+        textArea.value = text;
+        
+        // Make the textarea out of viewport
+        textArea.style.position = "fixed";
+        textArea.style.top = "-999999px";
+        textArea.style.left = "-999999px";
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+            let successful = document.execCommand('copy');
+            if (successful) {
+                showToast();
+            } else {
+                console.error('Fallback: Gagal menyalin text.');
+            }
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+        }
+
+        document.body.removeChild(textArea);
+    }
 }
 function copyTableData() {
     const table = document.getElementById('tableSuratDaftar');
