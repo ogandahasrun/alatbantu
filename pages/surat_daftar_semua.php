@@ -504,6 +504,7 @@ function copyToClipboard(text) {
     }).catch(err => {
         console.error('Gagal menyalin text: ', err);
     });
+}
 function copyTableData() {
     const table = document.getElementById('tableSuratDaftar');
     if (!table) return;
