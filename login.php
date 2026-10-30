@@ -9,6 +9,9 @@ if (isset($_SESSION['username'])) {
 }
 
 $error = '';
+if (isset($_GET['error']) && $_GET['error'] === 'bukan_pegawai') {
+    $error = 'Akses ditolak: Hanya pegawai terdaftar yang diizinkan mengakses aplikasi ini.';
+}
 
 // Query untuk mengambil nama instansi dan logo dari database SIMKES Khanza
 $query_instansi = "SELECT nama_instansi, logo FROM setting LIMIT 1";
@@ -67,10 +70,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        // ── Proses session jika login berhasil ────────────────────────────────
+        // ── Validasi status kepegawaian & admin ────────────────────────────────
+        if ($login_ok) {
+            // Verifikasi apakah user terdaftar di tabel admin
+            if (!$is_admin_login) {
+                $stmt_chk = $koneksi->prepare("SELECT usere FROM admin WHERE aes_decrypt(usere, 'nur') = ? LIMIT 1");
+                if ($stmt_chk) {
+                    $stmt_chk->bind_param("s", $username);
+                    $stmt_chk->execute();
+                    $res_chk = $stmt_chk->get_result();
+                    if ($res_chk && $res_chk->num_rows > 0) {
+                        $is_admin_login = true;
+                    }
+                    $stmt_chk->close();
+                }
+            }
+
+            // Jika BUKAN admin, WAJIB terdaftar pada tabel pegawai
+            if (!$is_admin_login) {
+                $stmt_chk_peg = $koneksi->prepare("SELECT 1 FROM pegawai WHERE nik = ? LIMIT 1");
+                $is_pegawai = false;
+                if ($stmt_chk_peg) {
+                    $stmt_chk_peg->bind_param("s", $username);
+                    $stmt_chk_peg->execute();
+                    $res_peg = $stmt_chk_peg->get_result();
+                    $is_pegawai = ($res_peg && $res_peg->num_rows > 0);
+                    $stmt_chk_peg->close();
+                }
+
+                if (!$is_pegawai) {
+                    $login_ok = false;
+                    $error = 'Akses ditolak: Akun Anda tidak terdaftar pada data pegawai!';
+                }
+            }
+        }
+
+        // ── Proses session jika login berhasil dan tervalidasi ─────────────────
         if ($login_ok) {
             $_SESSION['username'] = $username;
             $_SESSION['status']   = "login";
+            $_SESSION['is_admin'] = $is_admin_login;
+            $_SESSION['db_fingerprint'] = md5(($host ?? '') . ':' . ($db ?? ''));
 
             // Ambil nama lengkap dari tabel pegawai (mungkin tidak ada untuk admin murni)
             $stmtPeg = $koneksi->prepare("SELECT nama FROM pegawai WHERE nik = ? LIMIT 1");
@@ -88,28 +128,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['nama_lengkap'] = strtoupper($username);
             }
 
-            // Tentukan status admin:
-            // → admin jika login dari jalur 2, ATAU jika NIK-nya ada di tabel admin
-            if ($is_admin_login) {
-                $_SESSION['is_admin'] = true;
-            } else {
-                $_SESSION['is_admin'] = false;
-                $stmt_chk = $koneksi->prepare("SELECT usere FROM admin WHERE aes_decrypt(usere, 'nur') = ? LIMIT 1");
-                if ($stmt_chk) {
-                    $stmt_chk->bind_param("s", $username);
-                    $stmt_chk->execute();
-                    $res_chk = $stmt_chk->get_result();
-                    if ($res_chk && $res_chk->num_rows > 0) {
-                        $_SESSION['is_admin'] = true;
-                    }
-                    $stmt_chk->close();
-                }
-            }
-
             header("Location: index.php");
             exit;
 
-        } else {
+        } elseif (empty($error)) {
             $error = 'Username atau Password salah!';
         }
 

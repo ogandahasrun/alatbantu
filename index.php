@@ -9,6 +9,52 @@ if (!isset($_SESSION['username'])) {
     exit;
 }
 
+// Deteksi perpindahan koneksi database (misal beralih antara database dev dan production)
+$current_db_fingerprint = md5(($host ?? '') . ':' . ($db ?? ''));
+if (isset($_SESSION['db_fingerprint']) && $_SESSION['db_fingerprint'] !== $current_db_fingerprint) {
+    session_unset();
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+$_SESSION['db_fingerprint'] = $current_db_fingerprint;
+
+// Verifikasi status admin sistem
+if (!isset($_SESSION['is_admin'])) {
+    $stmt_chk_adm = $koneksi->prepare("SELECT usere FROM admin WHERE aes_decrypt(usere, 'nur') = ? LIMIT 1");
+    if ($stmt_chk_adm) {
+        $stmt_chk_adm->bind_param("s", $_SESSION['username']);
+        $stmt_chk_adm->execute();
+        $res_chk_adm = $stmt_chk_adm->get_result();
+        $_SESSION['is_admin'] = ($res_chk_adm && $res_chk_adm->num_rows > 0);
+        $stmt_chk_adm->close();
+    } else {
+        $_SESSION['is_admin'] = false;
+    }
+}
+$is_admin_user = !empty($_SESSION['is_admin']);
+
+// Jika bukan admin, WAJIB terdaftar pada tabel pegawai
+if (!$is_admin_user) {
+    $stmt_val_peg = $koneksi->prepare("SELECT 1 FROM pegawai WHERE nik = ? LIMIT 1");
+    $is_pegawai_valid = false;
+    if ($stmt_val_peg) {
+        $stmt_val_peg->bind_param("s", $_SESSION['username']);
+        $stmt_val_peg->execute();
+        $res_vp = $stmt_val_peg->get_result();
+        $is_pegawai_valid = ($res_vp && $res_vp->num_rows > 0);
+        $stmt_val_peg->close();
+    }
+
+    if (!$is_pegawai_valid) {
+        // User di session tidak terdaftar di tabel pegawai database saat ini, reset sesi & redirect
+        session_unset();
+        session_destroy();
+        header("Location: login.php?error=bukan_pegawai");
+        exit;
+    }
+}
+
 // Fetch general setting (instansi name & logo) from SIMKES Khanza database
 $nama_instansi = "RSUD PRINGSEWU";
 $logo_src = "";
@@ -49,7 +95,6 @@ $user_permissions = [
 ];
 
 $nik_logged = $_SESSION['username'];
-$is_admin_user = isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true;
 
 if ($is_admin_user) {
     // Admin utama → akses penuh, tidak perlu query hak_akses
@@ -63,7 +108,8 @@ if ($is_admin_user) {
         if ($res_akses && $row_akses = $res_akses->fetch_assoc()) {
             $user_permissions = $row_akses;
         } else {
-            // Otomatis inisialisasi hak akses default jika belum ada
+            // Otomatis inisialisasi hak akses default jika belum ada di tabel hak_akses.
+            // Karena user sudah tervalidasi terdaftar di tabel pegawai, Foreign Key hak_akses_ibfk_1 terjamin selalu terpenuhi.
             $stmt_init = $koneksi->prepare("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan, surat_masuk, surat_keluar) VALUES (?, '1', '0', '0', '0', '0', '0', '0', '0')");
             if ($stmt_init) {
                 $stmt_init->bind_param("s", $nik_logged);

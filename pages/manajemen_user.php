@@ -54,20 +54,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     $success_msg = "User baru berhasil ditambahkan.";
                     
                     // Initialize or copy custom hak_akses permissions
-                    if (!empty($copy_from)) {
-                        $stmt_copy_hak = $koneksi->prepare("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) SELECT ?, dashboard, manajemen, dokter, pegawai, kasir, keuangan FROM hak_akses WHERE nik = ?");
-                        if ($stmt_copy_hak) {
-                            $stmt_copy_hak->bind_param("ss", $nik, $copy_from);
-                            $stmt_copy_hak->execute();
-                            // Fallback if source user has no record in hak_akses yet
-                            if ($stmt_copy_hak->affected_rows === 0) {
-                                $koneksi->query("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) VALUES ('$nik', '1', '0', '0', '0', '0', '0')");
+                    try {
+                        if (!empty($copy_from)) {
+                            $stmt_copy_hak = $koneksi->prepare("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) SELECT ?, dashboard, manajemen, dokter, pegawai, kasir, keuangan FROM hak_akses WHERE nik = ?");
+                            if ($stmt_copy_hak) {
+                                $stmt_copy_hak->bind_param("ss", $nik, $copy_from);
+                                $stmt_copy_hak->execute();
+                                // Fallback if source user has no record in hak_akses yet
+                                if ($stmt_copy_hak->affected_rows === 0) {
+                                    $koneksi->query("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) VALUES ('$nik', '1', '0', '0', '0', '0', '0')");
+                                }
+                                $stmt_copy_hak->close();
                             }
-                            $stmt_copy_hak->close();
+                        } else {
+                            // default permissions
+                            $koneksi->query("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) VALUES ('$nik', '1', '0', '0', '0', '0', '0')");
                         }
-                    } else {
-                        // default permissions
-                        $koneksi->query("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) VALUES ('$nik', '1', '0', '0', '0', '0', '0')");
+                    } catch (Throwable $e) {
+                        // Abaikan jika NIK user tidak ada di tabel pegawai (Foreign Key Constraint)
                     }
 
                     // Copy SIMKES Khanza (1,200+) permissions if template user is selected
@@ -155,10 +159,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $stmt_up_hak = $koneksi->prepare("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan, surat_masuk, surat_keluar) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE dashboard = ?, manajemen = ?, dokter = ?, pegawai = ?, kasir = ?, keuangan = ?, surat_masuk = ?, surat_keluar = ?");
             if ($stmt_up_hak) {
                 $stmt_up_hak->bind_param("sssssssssssssssss", $nik, $dashboard, $manajemen, $dokter, $pegawai, $kasir, $keuangan, $surat_masuk, $surat_keluar, $dashboard, $manajemen, $dokter, $pegawai, $kasir, $keuangan, $surat_masuk, $surat_keluar);
-                if ($stmt_up_hak->execute()) {
-                    $success_msg = "Hak akses menu untuk user $nik berhasil diperbarui.";
-                } else {
-                    $error_msg = "Gagal memperbarui hak akses menu: " . $koneksi->error;
+                try {
+                    if ($stmt_up_hak->execute()) {
+                        $success_msg = "Hak akses menu untuk user $nik berhasil diperbarui.";
+                    } else {
+                        $error_msg = "Gagal memperbarui hak akses menu: " . $koneksi->error;
+                    }
+                } catch (Throwable $e) {
+                    $error_msg = "Gagal memperbarui hak akses menu: NIK user $nik tidak terdaftar di tabel pegawai (Foreign Key Constraint).";
                 }
                 $stmt_up_hak->close();
             } else {
@@ -175,11 +183,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         if (!empty($nik) && !empty($copy_from)) {
             // 1. Copy custom hak_akses menu permissions
-            $stmt_copy_hak = $koneksi->prepare("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) SELECT ?, dashboard, manajemen, dokter, pegawai, kasir, keuangan FROM hak_akses WHERE nik = ? ON DUPLICATE KEY UPDATE dashboard=VALUES(dashboard), manajemen=VALUES(manajemen), dokter=VALUES(dokter), pegawai=VALUES(pegawai), kasir=VALUES(kasir), keuangan=VALUES(keuangan)");
-            if ($stmt_copy_hak) {
-                $stmt_copy_hak->bind_param("ss", $nik, $copy_from);
-                $stmt_copy_hak->execute();
-                $stmt_copy_hak->close();
+            try {
+                $stmt_copy_hak = $koneksi->prepare("INSERT INTO hak_akses (nik, dashboard, manajemen, dokter, pegawai, kasir, keuangan) SELECT ?, dashboard, manajemen, dokter, pegawai, kasir, keuangan FROM hak_akses WHERE nik = ? ON DUPLICATE KEY UPDATE dashboard=VALUES(dashboard), manajemen=VALUES(manajemen), dokter=VALUES(dokter), pegawai=VALUES(pegawai), kasir=VALUES(kasir), keuangan=VALUES(keuangan)");
+                if ($stmt_copy_hak) {
+                    $stmt_copy_hak->bind_param("ss", $nik, $copy_from);
+                    $stmt_copy_hak->execute();
+                    $stmt_copy_hak->close();
+                }
+            } catch (Throwable $e) {
+                // Abaikan jika user tujuan tidak terdaftar di pegawai
             }
 
             // 2. Copy original SIMKES Khanza permissions
@@ -230,7 +242,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     elseif ($action === 'delete') {
         $nik = trim($_POST['nik'] ?? '');
         if (!empty($nik)) {
-            // Note: hak_akses record will automatically cascade delete due to foreign key
+            // Hapus juga record hak_akses user
+            try {
+                $stmt_del_hak = $koneksi->prepare("DELETE FROM hak_akses WHERE nik = ?");
+                if ($stmt_del_hak) {
+                    $stmt_del_hak->bind_param("s", $nik);
+                    $stmt_del_hak->execute();
+                    $stmt_del_hak->close();
+                }
+            } catch (Throwable $e) {}
+
             $stmt_delete = $koneksi->prepare("DELETE FROM user WHERE aes_decrypt(id_user, 'nur') = ?");
             $stmt_delete->bind_param("s", $nik);
             if ($stmt_delete->execute()) {
