@@ -65,15 +65,18 @@ while($row = $res->fetch_assoc()){
 }
 ?>
 
-<div class="content-header">
-    <h2 class="content-title">Manajemen Penggajian</h2>
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Manajemen Penggajian</h2>
+    </div>
     <div class="content-actions">
         <button class="btn btn-primary" onclick="showFormGaji()">+ Buat Slip Gaji</button>
     </div>
 </div>
 
 <div class="content-card" id="list_gaji">
-    <table class="table">
+    <div class="table-responsive">
+    <table class="table-custom">
         <thead>
             <tr>
                 <th>Periode</th>
@@ -92,13 +95,13 @@ while($row = $res->fetch_assoc()){
             if ($res_list->num_rows > 0) {
                 while($row = $res_list->fetch_assoc()){
                     echo "<tr>
-                        <td>{$row['periode_gaji']}</td>
-                        <td>{$row['nik']}</td>
-                        <td>{$row['nama']}</td>
-                        <td>Rp " . number_format($row['total_penerimaan'], 0, ',', '.') . "</td>
-                        <td>Rp " . number_format($row['total_potongan'], 0, ',', '.') . "</td>
-                        <td><strong>Rp " . number_format($row['gaji_diterima'], 0, ',', '.') . "</strong></td>
-                        <td>
+                        <td data-label='Periode'>{$row['periode_gaji']}</td>
+                        <td data-label='NIK'>{$row['nik']}</td>
+                        <td data-label='Nama Pegawai'>" . htmlspecialchars($row['nama']) . "</td>
+                        <td data-label='Penerimaan'>Rp " . number_format($row['total_penerimaan'], 0, ',', '.') . "</td>
+                        <td data-label='Potongan'>Rp " . number_format($row['total_potongan'], 0, ',', '.') . "</td>
+                        <td data-label='Gaji Diterima'><strong>Rp " . number_format($row['gaji_diterima'], 0, ',', '.') . "</strong></td>
+                        <td data-label='Aksi'>
                             <a href='pages/cetak_slip_gaji.php?nik={$row['nik']}&periode={$row['periode_gaji']}' target='_blank' class='btn btn-secondary btn-sm'>🖨️ Cetak</a>
                             <a href='index.php?page=manajemen&sub=penggajian&action=delete&nik={$row['nik']}&periode={$row['periode_gaji']}' class='btn btn-danger btn-sm' onclick='return confirm(\"Hapus data gaji ini?\")'>🗑️</a>
                         </td>
@@ -110,18 +113,19 @@ while($row = $res->fetch_assoc()){
             ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <div class="content-card" id="form_gaji" style="display:none;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap;">
         <h3 style="margin:0;">Form Input Gaji</h3>
         <button class="btn btn-secondary btn-sm" onclick="hideFormGaji()">Kembali</button>
     </div>
     
     <form method="POST" action="">
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+        <div class="grid-3" style="margin-bottom: 20px;">
             <div>
-                <label>Pilih Pegawai</label>
+                <label class="form-label">Pilih Pegawai</label>
                 <select name="nik" class="form-control" required>
                     <option value="">-- Pilih Pegawai --</option>
                     <?php foreach($pegawai_list as $p): ?>
@@ -130,23 +134,23 @@ while($row = $res->fetch_assoc()){
                 </select>
             </div>
             <div>
-                <label>Periode Gaji (Mis: 2026-06)</label>
+                <label class="form-label">Periode Gaji (Mis: 2026-06)</label>
                 <input type="month" name="periode_gaji" class="form-control" required value="<?= date('Y-m') ?>">
             </div>
             <div>
-                <label>Tanggal Cetak</label>
+                <label class="form-label">Tanggal Cetak</label>
                 <input type="date" name="tanggal_cetak" class="form-control" required value="<?= date('Y-m-d') ?>">
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div class="grid-2" style="gap: 24px;">
             <!-- Penerimaan -->
             <div>
                 <h4 style="border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 15px;">PENERIMAAN</h4>
                 <?php foreach($penerimaan as $p): ?>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <label style="width: 50%; font-size: 13px;"><?= $p['nama_komponen'] ?> (<?= $p['kode'] ?>)</label>
-                    <input type="number" name="komponen[<?= $p['kode'] ?>]" class="form-control val-penerimaan" style="width: 45%; text-align: right;" oninput="hitungTotal()" placeholder="0">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <label style="flex: 1; min-width: 130px; font-size: 13px;"><?= $p['nama_komponen'] ?> (<?= $p['kode'] ?>)</label>
+                    <input type="number" name="komponen[<?= $p['kode'] ?>]" class="form-control val-penerimaan" style="width: 150px; max-width: 100%; text-align: right;" oninput="hitungTotal()" placeholder="0" inputmode="numeric">
                 </div>
                 <?php endforeach; ?>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 2px dashed #e2e8f0; padding-top: 10px;">
@@ -160,9 +164,9 @@ while($row = $res->fetch_assoc()){
             <div>
                 <h4 style="border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 15px;">POTONGAN</h4>
                 <?php foreach($potongan as $p): ?>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <label style="width: 50%; font-size: 13px;"><?= $p['nama_komponen'] ?> (<?= $p['kode'] ?>)</label>
-                    <input type="number" name="komponen[<?= $p['kode'] ?>]" class="form-control val-potongan" style="width: 45%; text-align: right;" oninput="hitungTotal()" placeholder="0">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <label style="flex: 1; min-width: 130px; font-size: 13px;"><?= $p['nama_komponen'] ?> (<?= $p['kode'] ?>)</label>
+                    <input type="number" name="komponen[<?= $p['kode'] ?>]" class="form-control val-potongan" style="width: 150px; max-width: 100%; text-align: right;" oninput="hitungTotal()" placeholder="0" inputmode="numeric">
                 </div>
                 <?php endforeach; ?>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 2px dashed #e2e8f0; padding-top: 10px;">

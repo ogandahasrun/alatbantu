@@ -492,7 +492,7 @@ if ($res_surat) {
             </div>
 
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="grid-2" style="gap: 12px;">
                     <div>
                         <label class="form-label">Nomor Surat resmi *</label>
                         <input type="text" name="no_surat" class="form-control" placeholder="Contoh: 005/RS/VII/2026" required>
@@ -503,7 +503,7 @@ if ($res_surat) {
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                <div class="grid-3" style="gap: 12px;">
                     <div>
                         <label class="form-label">Tujuan</label>
                         <input type="text" name="tujuan" class="form-control" value="RSUD PRINGSEWU">
@@ -597,7 +597,7 @@ if ($res_surat) {
         <div class="modal-body">
             <!-- HEAD INFO SURAT -->
             <div style="background: #f8fafc; border-radius: 12px; padding: 16px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; margin-bottom: 10px;">
+                <div class="grid-2" style="gap: 10px; font-size: 13px; margin-bottom: 10px;">
                     <div><strong>No. Urut:</strong> <span id="det_no_urut"></span></div>
                     <div><strong>No. Surat:</strong> <span id="det_no_surat"></span></div>
                     <div><strong>Asal Surat:</strong> <span id="det_asal"></span></div>
@@ -637,7 +637,7 @@ if ($res_surat) {
                             <textarea id="form_isi_disposisi" name="isi_disposisi" class="form-control" rows="3" placeholder="Masukkan instruksi atau tanggapan disposisi..." required style="background: #fff;"></textarea>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="grid-2" style="gap: 12px;">
                             <div>
                                 <label class="form-label" style="color: #0369a1;">Harap / Tindakan</label>
                                 <input type="text" id="form_harap" name="harap" class="form-control" placeholder="Contoh: Proses Segera / Laporkan" style="background: #fff;">

@@ -415,8 +415,8 @@ if ($res_dept) {
                 <?php endif; ?>
             </div>
             <!-- Baris 2: Filter dropdown -->
-            <div style="display: flex; gap: 8px; width: 100%; box-sizing: border-box;">
-                <select name="dept" class="form-control" style="flex: 1; min-width: 0;">
+            <div style="display: flex; gap: 8px; width: 100%; box-sizing: border-box; flex-wrap: wrap;">
+                <select name="dept" class="form-control" style="flex: 1 1 160px; min-width: 0;">
                     <option value="">-- Semua Departemen --</option>
                     <?php foreach ($departments as $d): ?>
                         <option value="<?= htmlspecialchars($d['dep_id']) ?>"
@@ -425,7 +425,7 @@ if ($res_dept) {
                         </option>
                     <?php endforeach; ?>
                 </select>
-                <select name="status" class="form-control" style="flex: 1; min-width: 0;">
+                <select name="status" class="form-control" style="flex: 1 1 140px; min-width: 0;">
                     <option value="">-- Semua Status --</option>
                     <option value="AKTIF"       <?= $filter_status === 'AKTIF'       ? 'selected' : '' ?>>AKTIF</option>
                     <option value="CUTI"        <?= $filter_status === 'CUTI'        ? 'selected' : '' ?>>CUTI</option>
@@ -433,7 +433,7 @@ if ($res_dept) {
                     <option value="TENAGA LUAR" <?= $filter_status === 'TENAGA LUAR' ? 'selected' : '' ?>>TENAGA LUAR</option>
                     <option value="NON AKTIF"   <?= $filter_status === 'NON AKTIF'   ? 'selected' : '' ?>>NON AKTIF</option>
                 </select>
-                <select name="sort" class="form-control" style="flex: 1; min-width: 0;">
+                <select name="sort" class="form-control" style="flex: 1 1 140px; min-width: 0;">
                     <option value="nama"    <?= $sort === 'nama'    ? 'selected' : '' ?>>Nama (A-Z)</option>
                     <option value="kontrak" <?= $sort === 'kontrak' ? 'selected' : '' ?>>Kontrak Terdekat</option>
                     <option value="sip"     <?= $sort === 'sip'     ? 'selected' : '' ?>>SIP Terdekat</option>
@@ -624,8 +624,8 @@ if ($res_dept) {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div class="modal-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                <div class="form-group" style="grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="modal-body modal-form-grid">
+                <div class="form-group grid-span-2 grid-2" style="gap: 16px;">
                     <div>
                         <label class="form-label" for="nik">NIK / No. Identitas *</label>
                         <input type="text" id="nik" name="nik" class="form-control" placeholder="NIK Pegawai (contoh: 120000001)" required>
@@ -664,7 +664,7 @@ if ($res_dept) {
                     <input type="text" id="pendidikan" name="pendidikan" class="form-control" placeholder="contoh: D3 Keperawatan / S1 Akuntansi">
                 </div>
 
-                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group grid-2" style="gap: 10px;">
                     <div>
                         <label class="form-label" for="tmp_lahir">Tempat Lahir</label>
                         <input type="text" id="tmp_lahir" name="tmp_lahir" class="form-control" placeholder="Kota Lahir">
@@ -675,7 +675,7 @@ if ($res_dept) {
                     </div>
                 </div>
 
-                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group grid-2" style="gap: 10px;">
                     <div>
                         <label class="form-label" for="no_ktp">No. KTP</label>
                         <input type="text" id="no_ktp" name="no_ktp" class="form-control" placeholder="16 Digit No. KTP">
@@ -686,12 +686,12 @@ if ($res_dept) {
                     </div>
                 </div>
 
-                <div class="form-group" style="grid-column: span 2;">
+                <div class="form-group grid-span-2">
                     <label class="form-label" for="alamat">Alamat Lengkap</label>
                     <input type="text" id="alamat" name="alamat" class="form-control" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota">
                 </div>
 
-                <div class="form-group" style="grid-column: span 2;">
+                <div class="form-group grid-span-2">
                     <label class="form-label" for="stts_aktif">Status Aktif Pegawai</label>
                     <select id="stts_aktif" name="stts_aktif" class="form-control">
                         <option value="AKTIF">AKTIF</option>
@@ -730,9 +730,9 @@ if ($res_dept) {
         </div>
         <div class="modal-body" style="display: grid; grid-template-columns: 1fr; gap: 24px; padding: 20px;">
             <!-- Responsiveness grid -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px;">
                 <!-- Left Side: Form Input/Edit Dokumen -->
-                <div style="border-right: 1px solid var(--border-color); padding-right: 12px;">
+                <div class="doc-form-col">
                     <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);" id="doc_form_title">Tambah Dokumen Baru</h4>
                     <form id="docForm" onsubmit="saveDokumen(event)">
                         <input type="hidden" id="doc_id" value="0">

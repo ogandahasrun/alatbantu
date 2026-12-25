@@ -14,14 +14,14 @@ $has_pegawai = isset($user_permissions['pegawai']) && $user_permissions['pegawai
 
 <div class="content-grid" style="display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 24px;">
     <!-- Welcome Card Banner -->
-    <div class="content-card" style="padding: 32px; background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%); color: #ffffff; border: none; position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);">
+    <div class="content-card" style="padding: clamp(20px, 4vw, 32px); background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%); color: #ffffff; border: none; position: relative; overflow: hidden; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);">
         <!-- Background decoration blobs -->
         <div style="position: absolute; width: 160px; height: 160px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; top: -30px; right: -30px; filter: blur(20px);"></div>
         <div style="position: absolute; width: 120px; height: 120px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; bottom: -30px; right: 80px; filter: blur(15px);"></div>
         
         <div style="position: relative; z-index: 2;">
             <div style="font-size: 36px; margin-bottom: 12px; animation: wave 1.5s infinite;">👋</div>
-            <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 8px; color: #ffffff; letter-spacing: -0.5px;">Halo, <?= htmlspecialchars($_SESSION['nama_lengkap'] ?? $_SESSION['username']) ?>!</h2>
+            <h2 style="font-size: clamp(21px, 5vw, 28px); font-weight: 800; margin-bottom: 8px; color: #ffffff; letter-spacing: -0.5px;">Halo, <?= htmlspecialchars($_SESSION['nama_lengkap'] ?? $_SESSION['username']) ?>!</h2>
             <p style="font-size: 15px; color: #e0e7ff; max-width: 650px; line-height: 1.6; font-weight: 400;">
                 Selamat datang di portal kontrol aplikasi **Alat Bantu Tambahan SIMKES**. Gunakan panel menu di sebelah kiri (atau klik menu utama di bagian bawah pada layar ponsel Anda) untuk mengakses modul-modul fungsionalitas yang tersedia.
             </p>
@@ -35,7 +35,7 @@ $has_pegawai = isset($user_permissions['pegawai']) && $user_permissions['pegawai
     <!-- Modules and Features Explanation -->
     <div>
         <h3 style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 18px; letter-spacing: -0.3px;">Panduan Modul & Fitur Aplikasi Anda</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px;">
             
             <!-- MANAJEMEN SECTION (Visible to Admin) -->
             <?php if ($has_manajemen): ?>

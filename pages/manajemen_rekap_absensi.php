@@ -430,14 +430,14 @@ if ($peg_id > 0 && !empty($period_months)) {
                         $rd = $rekap_data[$pid] ?? ['hadir'=>0, 'telat'=>0, 'cepat'=>0, 'alfa'=>0];
                     ?>
                     <tr>
-                        <td><?= htmlspecialchars($p['nik']) ?></td>
-                        <td><strong><?= htmlspecialchars($p['nama']) ?></strong></td>
-                        <td><?= htmlspecialchars($p['departemen'] ?? '-') ?></td>
-                        <td style="text-align: center; color: #059669; font-weight: bold;"><?= $rd['hadir'] ?></td>
-                        <td style="text-align: center; color: #ea580c; font-weight: bold;"><?= $rd['telat'] ?></td>
-                        <td style="text-align: center; color: #d97706; font-weight: bold;"><?= $rd['cepat'] ?></td>
-                        <td style="text-align: center; color: #dc2626; font-weight: bold;"><?= $rd['alfa'] ?></td>
-                        <td style="text-align: center;">
+                        <td data-label="NIK"><?= htmlspecialchars($p['nik']) ?></td>
+                        <td data-label="Nama Pegawai"><strong><?= htmlspecialchars($p['nama']) ?></strong></td>
+                        <td data-label="Departemen"><?= htmlspecialchars($p['departemen'] ?? '-') ?></td>
+                        <td data-label="Hadir" style="text-align: center; color: #059669; font-weight: bold;"><?= $rd['hadir'] ?></td>
+                        <td data-label="Telat" style="text-align: center; color: #ea580c; font-weight: bold;"><?= $rd['telat'] ?></td>
+                        <td data-label="Cpt. Pulang" style="text-align: center; color: #d97706; font-weight: bold;"><?= $rd['cepat'] ?></td>
+                        <td data-label="Alfa" style="text-align: center; color: #dc2626; font-weight: bold;"><?= $rd['alfa'] ?></td>
+                        <td data-label="Aksi" style="text-align: center;">
                             <a href="index.php?page=manajemen&sub=rekap_absensi&tgl_awal=<?= $tgl_awal ?>&tgl_akhir=<?= $tgl_akhir ?>&nik_pegawai=<?= urlencode($p['nik']) ?>" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px; text-decoration: none;">Lihat Rekap</a>
                         </td>
                     </tr>
@@ -546,17 +546,17 @@ if ($peg_id > 0 && !empty($period_months)) {
                         }
                     ?>
                         <tr>
-                            <td style="text-align: center;"><strong><?= $display_tgl ?></strong></td>
-                            <td>
+                            <td data-label="Tanggal" style="text-align: center;"><strong><?= $display_tgl ?></strong></td>
+                            <td data-label="Jadwal Shift">
                                 <?php if ($shift_hari_ini !== '-'): ?>
                                     <span class="badge badge-primary"><?= htmlspecialchars($shift_hari_ini) ?></span>
                                 <?php else: ?>
                                     <span style="color: var(--text-secondary); font-size: 13px;">Libur / Kosong</span>
                                 <?php endif; ?>
                             </td>
-                            <td><?= $jam_masuk ?></td>
-                            <td><?= $jam_keluar ?></td>
-                            <td style="<?= $keterangan_color ?>"><?= $keterangan ?></td>
+                            <td data-label="Scan Masuk"><?= $jam_masuk ?></td>
+                            <td data-label="Scan Keluar"><?= $jam_keluar ?></td>
+                            <td data-label="Keterangan" style="<?= $keterangan_color ?>"><?= $keterangan !== '' ? $keterangan : '-' ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

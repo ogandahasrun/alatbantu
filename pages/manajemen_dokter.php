@@ -241,8 +241,8 @@ if ($res_sps) {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
-            <div class="modal-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                <div class="form-group" style="grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="modal-body modal-form-grid">
+                <div class="form-group grid-span-2 grid-2" style="gap: 16px;">
                     <div>
                         <label class="form-label" for="kd_dokter">Kode Dokter *</label>
                         <input type="text" id="kd_dokter" name="kd_dokter" class="form-control" placeholder="D000000X" required>
@@ -271,7 +271,7 @@ if ($res_sps) {
                     </select>
                 </div>
 
-                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group grid-2" style="gap: 10px;">
                     <div>
                         <label class="form-label" for="tmp_lahir">Tempat Lahir</label>
                         <input type="text" id="tmp_lahir" name="tmp_lahir" class="form-control" placeholder="Kota Lahir">
@@ -282,7 +282,7 @@ if ($res_sps) {
                     </div>
                 </div>
 
-                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group grid-2" style="gap: 10px;">
                     <div>
                         <label class="form-label" for="gol_drh">Gol. Darah</label>
                         <select id="gol_drh" name="gol_drh" class="form-control">
@@ -299,7 +299,7 @@ if ($res_sps) {
                     </div>
                 </div>
 
-                <div class="form-group" style="grid-column: span 2;">
+                <div class="form-group grid-span-2">
                     <label class="form-label" for="almt_tgl">Alamat Tinggal</label>
                     <input type="text" id="almt_tgl" name="almt_tgl" class="form-control" placeholder="Alamat jalan, nomor, RT/RW, kota">
                 </div>

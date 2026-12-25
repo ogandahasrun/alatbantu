@@ -1004,7 +1004,7 @@ if ($res_surat) {
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="grid-2" style="gap: 12px;">
                     <div>
                         <label class="form-label">Nomor Surat Keluar *</label>
                         <input type="text" id="input_no_surat" name="no_surat" class="form-control" placeholder="Contoh: 045/RSUD/SK/2026" required>
@@ -1015,7 +1015,7 @@ if ($res_surat) {
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="grid-2" style="gap: 12px;">
                     <div>
                         <label class="form-label">Tanggal Surat</label>
                         <input type="date" id="input_tgl_surat" name="tgl_surat" class="form-control" value="<?= date('Y-m-d') ?>" onchange="autoGenerateNoSurat()" required>
@@ -1044,9 +1044,9 @@ if ($res_surat) {
                     <input type="hidden" name="qr_x" id="qr_x_add" value="70">
                     <input type="hidden" name="qr_y" id="qr_y_add" value="80">
                     
-                    <div id="preview_container_add" style="display:none; margin-top:10px; position:relative; width:100%; border:1px solid #ccc; overflow:hidden;">
+                    <div id="preview_container_add" style="display:none; margin-top:10px; position:relative; width:100%; border:1px solid #ccc; overflow:hidden; touch-action:none;">
                         <canvas id="pdf_canvas_add" style="width:100%; display:block;"></canvas>
-                        <div id="qr_box_add" style="position:absolute; width:50px; height:50px; background:rgba(2, 132, 199, 0.5); border:2px dashed #0369a1; cursor:move; display:flex; align-items:center; justify-content:center; font-size:10px; color:#fff; text-align:center;">
+                        <div id="qr_box_add" style="position:absolute; width:56px; height:56px; background:rgba(2, 132, 199, 0.55); border:2px dashed #0369a1; cursor:move; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; text-align:center; touch-action:none; user-select:none;">
                             Posisi QR
                         </div>
                     </div>
@@ -1117,7 +1117,7 @@ if ($res_surat) {
         <div class="modal-body">
             <!-- HEAD INFO SURAT KELUAR -->
             <div style="background: #f8fafc; border-radius: 12px; padding: 16px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; margin-bottom: 10px;">
+                <div class="grid-2" style="gap: 10px; font-size: 13px; margin-bottom: 10px;">
                     <div><strong>No. Urut:</strong> <span id="det_sk_no_urut"></span></div>
                     <div><strong>No. Surat:</strong> <span id="det_sk_no_surat"></span></div>
                     <div><strong>Tujuan:</strong> <span id="det_sk_tujuan"></span></div>
@@ -1157,7 +1157,7 @@ if ($res_surat) {
                             <textarea id="form_sk_isi_disposisi" name="isi_disposisi" class="form-control" rows="3" placeholder="Masukkan instruksi atau tanggapan persetujuan..." required style="background: #fff;"></textarea>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="grid-2" style="gap: 12px;">
                             <div>
                                 <label class="form-label" style="color: #0369a1;">Harap / Tindakan</label>
                                 <input type="text" id="form_sk_harap" name="harap" class="form-control" placeholder="Contoh: Kirimkan / Revisi" style="background: #fff;">
@@ -1215,7 +1215,7 @@ if ($res_surat) {
                     </select>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="grid-2" style="gap: 12px;">
                     <div>
                         <label class="form-label">Nomor Surat Keluar *</label>
                         <input type="text" id="edit_no_surat" name="no_surat" class="form-control" required>
@@ -1226,7 +1226,7 @@ if ($res_surat) {
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="grid-2" style="gap: 12px;">
                     <div>
                         <label class="form-label">Tanggal Surat</label>
                         <input type="date" id="edit_tgl_surat" name="tgl_surat" class="form-control" required>
@@ -1256,9 +1256,9 @@ if ($res_surat) {
                     <input type="hidden" name="qr_x" id="qr_x_edit" value="70">
                     <input type="hidden" name="qr_y" id="qr_y_edit" value="80">
                     
-                    <div id="preview_container_edit" style="display:none; margin-top:10px; position:relative; width:100%; border:1px solid #ccc; overflow:hidden;">
+                    <div id="preview_container_edit" style="display:none; margin-top:10px; position:relative; width:100%; border:1px solid #ccc; overflow:hidden; touch-action:none;">
                         <canvas id="pdf_canvas_edit" style="width:100%; display:block;"></canvas>
-                        <div id="qr_box_edit" style="position:absolute; width:50px; height:50px; background:rgba(2, 132, 199, 0.5); border:2px dashed #0369a1; cursor:move; display:flex; align-items:center; justify-content:center; font-size:10px; color:#fff; text-align:center;">
+                        <div id="qr_box_edit" style="position:absolute; width:56px; height:56px; background:rgba(2, 132, 199, 0.55); border:2px dashed #0369a1; cursor:move; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; text-align:center; touch-action:none; user-select:none;">
                             Posisi QR
                         </div>
                     </div>
@@ -1488,38 +1488,29 @@ function openEditSKModal(s) {
         const inputX = document.getElementById('qr_x_' + prefix);
         const inputY = document.getElementById('qr_y_' + prefix);
         
-        let isDragging = false;
-        
-        // Initial position (X: 70%, Y: 80%)
-        const initX = (container.clientWidth * 0.70);
-        const initY = (container.clientHeight * 0.80);
+        // Initial position (X: 70%, Y: 80%) clamped inside container
+        const initX = Math.max(0, Math.min(container.clientWidth - box.offsetWidth, container.clientWidth * 0.70));
+        const initY = Math.max(0, Math.min(container.clientHeight - box.offsetHeight, container.clientHeight * 0.80));
         box.style.left = initX + 'px';
         box.style.top = initY + 'px';
         
-        box.addEventListener('mousedown', function(e) {
-            isDragging = true;
-            e.preventDefault();
-        });
-        
-        document.addEventListener('mouseup', function(e) {
-            if (isDragging) {
-                isDragging = false;
-                // Calculate percentage
-                const xPct = (parseFloat(box.style.left) / container.clientWidth) * 100;
-                const yPct = (parseFloat(box.style.top) / container.clientHeight) * 100;
-                inputX.value = xPct.toFixed(2);
-                inputY.value = yPct.toFixed(2);
+        if (box.dataset.dragBound === '1') return;
+        box.dataset.dragBound = '1';
+
+        let isDragging = false;
+
+        function getClientCoords(e) {
+            if (e.touches && e.touches.length > 0) {
+                return { clientX: e.touches[0].clientX, clientY: e.touches[0].clientY };
             }
-        });
-        
-        document.addEventListener('mousemove', function(e) {
-            if (!isDragging) return;
-            
+            return { clientX: e.clientX, clientY: e.clientY };
+        }
+
+        function updateBoxPosition(clientX, clientY) {
             const rect = container.getBoundingClientRect();
-            let x = e.clientX - rect.left - (box.offsetWidth / 2);
-            let y = e.clientY - rect.top - (box.offsetHeight / 2);
+            let x = clientX - rect.left - (box.offsetWidth / 2);
+            let y = clientY - rect.top - (box.offsetHeight / 2);
             
-            // Constrain
             if (x < 0) x = 0;
             if (y < 0) y = 0;
             if (x > container.clientWidth - box.offsetWidth) x = container.clientWidth - box.offsetWidth;
@@ -1527,6 +1518,43 @@ function openEditSKModal(s) {
             
             box.style.left = x + 'px';
             box.style.top = y + 'px';
-        });
+        }
+
+        function commitCoords() {
+            if (!container.clientWidth || !container.clientHeight) return;
+            const xPct = (parseFloat(box.style.left) / container.clientWidth) * 100;
+            const yPct = (parseFloat(box.style.top) / container.clientHeight) * 100;
+            inputX.value = xPct.toFixed(2);
+            inputY.value = yPct.toFixed(2);
+        }
+
+        function onDragStart(e) {
+            isDragging = true;
+            e.preventDefault();
+        }
+
+        function onDragMove(e) {
+            if (!isDragging) return;
+            if (e.cancelable) e.preventDefault();
+            const coords = getClientCoords(e);
+            updateBoxPosition(coords.clientX, coords.clientY);
+        }
+
+        function onDragEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            commitCoords();
+        }
+        
+        // Mouse events
+        box.addEventListener('mousedown', onDragStart);
+        document.addEventListener('mousemove', onDragMove);
+        document.addEventListener('mouseup', onDragEnd);
+
+        // Touch events for mobile screens
+        box.addEventListener('touchstart', onDragStart, { passive: false });
+        document.addEventListener('touchmove', onDragMove, { passive: false });
+        document.addEventListener('touchend', onDragEnd);
+        document.addEventListener('touchcancel', onDragEnd);
     }
 </script>

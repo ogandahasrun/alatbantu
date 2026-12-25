@@ -134,7 +134,7 @@ $photo_url = ($d_peg && !empty($d_peg['photo']) && file_exists('assets/photos/'.
     </div>
 <?php endif; ?>
 
-<div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start;">
+<div class="grid-profile">
 
     <!-- Bagian 1: Perekaman Wajah (Face Recognition) -->
     <div class="content-card">
@@ -298,6 +298,7 @@ $photo_url = ($d_peg && !empty($d_peg['photo']) && file_exists('assets/photos/'.
                 const displaySize = { width: video.clientWidth, height: video.clientHeight };
                 faceapi.matchDimensions(canvas, displaySize);
 
+                const detectIntervalMs = window.innerWidth <= 768 ? 350 : 200;
                 setInterval(async () => {
                     if (video.paused || video.ended) return;
                     const detections = await faceapi.detectSingleFace(video).withFaceLandmarks();
@@ -311,7 +312,7 @@ $photo_url = ($d_peg && !empty($d_peg['photo']) && file_exists('assets/photos/'.
                         context.lineWidth = 3;
                         context.strokeRect(box.x, box.y, box.width, box.height);
                     }
-                }, 200);
+                }, detectIntervalMs);
             });
 
         } catch (err) {

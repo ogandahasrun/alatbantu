@@ -360,7 +360,7 @@ if ($pegawai_id > 0) {
             </div>
 
             <!-- Camera Video Feed or Preview Box -->
-            <div style="position: relative; width: 320px; height: 240px; border-radius: var(--radius-md); overflow: hidden; background: #000; border: 2.5px solid var(--border-color); margin-bottom: 20px; box-shadow: var(--shadow);">
+            <div style="position: relative; width: 100%; max-width: 320px; aspect-ratio: 4 / 3; border-radius: var(--radius-md); overflow: hidden; background: #000; border: 2.5px solid var(--border-color); margin-bottom: 20px; box-shadow: var(--shadow);">
                 <?php if ($face_not_registered): ?>
                     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; padding: 20px; gap: 12px;">
                         <span style="font-size: 32px;">🔓</span>
@@ -459,13 +459,13 @@ if ($pegawai_id > 0) {
                 Riwayat Presensi
             </h3>
             
-            <div style="display: flex; gap: 8px; align-items: center;">
-                <select name="bulan" class="form-control" style="width: 130px; padding: 6px 10px; font-size: 13px;" onchange="this.form.submit()">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: auto;">
+                <select name="bulan" class="form-control" style="width: auto; min-width: 120px; padding: 6px 10px;" onchange="this.form.submit()">
                     <?php foreach ($months_indonesia as $num => $name): ?>
                         <option value="<?= $num ?>" <?= $filter_bulan === $num ? 'selected' : '' ?>><?= $name ?></option>
                     <?php endforeach; ?>
                 </select>
-                <select name="tahun" class="form-control" style="width: 90px; padding: 6px 10px; font-size: 13px;" onchange="this.form.submit()">
+                <select name="tahun" class="form-control" style="width: auto; min-width: 86px; padding: 6px 10px;" onchange="this.form.submit()">
                     <?php 
                     $start_year = date('Y') - 5;
                     $end_year = date('Y') + 1;
@@ -706,6 +706,7 @@ if (video) {
                     const displaySize = { width: video.clientWidth, height: video.clientHeight };
                     faceapi.matchDimensions(canvas, displaySize);
 
+                    const detectIntervalMs = window.innerWidth <= 768 ? 350 : 200;
                     setInterval(async () => {
                         if (video.paused || video.ended) return;
                         const detections = await faceapi.detectSingleFace(video).withFaceLandmarks();
@@ -719,7 +720,7 @@ if (video) {
                             context.lineWidth = 2.5;
                             context.strokeRect(box.x, box.y, box.width, box.height);
                         }
-                    }, 200);
+                    }, detectIntervalMs);
                 });
             })
             .catch(err => {

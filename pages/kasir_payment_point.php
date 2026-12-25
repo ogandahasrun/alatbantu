@@ -204,7 +204,8 @@ $poli_options   = pp_getOptions($koneksi, 'nm_poli', 'poliklinik');
         if ($total_rows === 0) {
             echo '<div style="text-align:center; color:var(--text-secondary); padding:36px; font-style:italic;">Tidak ada data pembayaran pada filter yang dipilih.</div>';
         } else {
-            echo '<div class="table-responsive"><table class="table-custom" id="tabelPaymentPoint" style="font-size:13px; min-width:900px;">';
+            echo '<div class="table-scroll-hint">↔️ Geser tabel ke kiri/kanan untuk melihat semua kolom</div>';
+            echo '<div class="table-responsive"><table class="table-custom table-scroll" id="tabelPaymentPoint" style="font-size:13px; min-width:900px;">';
             echo '<thead><tr>
                     <th>No</th>
                     <th>Jenis Rawat</th>

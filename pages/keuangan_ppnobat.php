@@ -76,7 +76,7 @@ if ($result) {
 
 <div class="content-card">
     <!-- Filter Form -->
-    <form method="get" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:20px;">
+    <form method="get" class="filter-form-mobile" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:20px;">
         <input type="hidden" name="page" value="keuangan">
         <input type="hidden" name="sub"  value="ppnobat">
 
@@ -106,8 +106,9 @@ if ($result) {
     </form>
 
     <!-- Tabel Data -->
+    <div class="table-scroll-hint">↔️ Geser tabel ke kiri/kanan untuk melihat semua kolom</div>
     <div class="table-responsive">
-        <table class="table-custom" id="tabelppn" style="font-size:13px;">
+        <table class="table-custom table-scroll" id="tabelppn" style="font-size:13px;">
             <thead>
                 <tr>
                     <th>No</th>
